@@ -1,9 +1,12 @@
 <?php
-$conn = mysqli_connect("localhost","root","","prayid_db");
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "prayid_db"; // Pastikan nama database sudah benar
 
-if (!$conn) {
-    echo json_encode([
-        "status" => false,
-        "message" => "Koneksi database gagal"
-    ]);
+$koneksi = mysqli_connect($host, $user, $pass, $db);
+
+if (!$koneksi) {
+    die("Koneksi gagal: " . mysqli_connect_error());
 }
+?>

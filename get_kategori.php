@@ -1,18 +1,17 @@
 <?php
-include "koneksi.php";
+include 'koneksi.php';
 
-$result = mysqli_query($conn, "SELECT * FROM kategori");
+// PERBAIKAN: Tambahkan kolom 'deskripsi' ke dalam query SELECT
+$query = mysqli_query($koneksi, "SELECT id, nama_kategori AS nama, icon, deskripsi FROM kategori");
+
 $data = [];
-
-while ($row = mysqli_fetch_assoc($result)) {
-    $data[] = [
-        "id" => $row["id"],
-        "nama" => $row["nama_kategori"],
-        "icon" => $row["icon"]
-    ];
+if ($query) {
+    while ($row = mysqli_fetch_assoc($query)) {
+        $data[] = $row;
+    }
 }
 
-echo json_encode([
-    "status" => true,
-    "data" => $data
-]);
+header('Content-Type: application/json');
+// Sekarang output JSON akan berisi: id, nama, icon, dan deskripsi
+echo json_encode(["data" => $data]);
+?>

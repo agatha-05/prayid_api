@@ -1,6 +1,6 @@
 <?php
 header("Content-Type: application/json");
-include "koneksi.php";
+include "koneksi.php"; // Pastikan file ini ada
 
 $username = $_POST['username'] ?? '';
 $password = $_POST['password'] ?? '';
@@ -13,7 +13,8 @@ if (empty($username) || empty($password)) {
     exit;
 }
 
-$query = $conn->prepare("SELECT * FROM users WHERE username = ?");
+// PERBAIKAN: Menggunakan $koneksi (sesuai file koneksi.php) bukan $conn
+$query = $koneksi->prepare("SELECT * FROM users WHERE username = ?");
 $query->bind_param("s", $username);
 $query->execute();
 $result = $query->get_result();
@@ -41,3 +42,4 @@ if (password_verify($password, $user['password'])) {
         "message" => "Password salah"
     ]);
 }
+?>

@@ -1,9 +1,7 @@
 <?php
-include "db.php";
-
 header("Content-Type: application/json");
+include "koneksi.php"; // Menggunakan koneksi.php agar seragam
 
-// Ambil data dari Android
 $username = $_POST['username'] ?? '';
 $password = $_POST['password'] ?? '';
 
@@ -15,11 +13,10 @@ if (empty($username) || empty($password)) {
     exit;
 }
 
-// Hash password
 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-// Cek username sudah ada
-$check = $conn->prepare("SELECT id FROM users WHERE username=?");
+// PERBAIKAN: Menggunakan $koneksi bukan $conn
+$check = $koneksi->prepare("SELECT id FROM users WHERE username=?");
 $check->bind_param("s", $username);
 $check->execute();
 $check->store_result();
@@ -32,8 +29,8 @@ if ($check->num_rows > 0) {
     exit;
 }
 
-// Simpan ke database
-$stmt = $conn->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
+// PERBAIKAN: Menggunakan $koneksi bukan $conn
+$stmt = $koneksi->prepare("INSERT INTO users (username, password) VALUES (?, ?)");
 $stmt->bind_param("ss", $username, $hashedPassword);
 
 if ($stmt->execute()) {
